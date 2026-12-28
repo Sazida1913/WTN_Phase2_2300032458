@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Wipro Day-14 Backend Mini Project (via API Gateway)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Eureka Dashboard", "request": { "method": "GET", "url": "http://localhost:8761" } },
+    { "name": "Gateway - GET Students", "request": { "method": "GET", "url": "http://localhost:8080/api/students" } },
+    {
+      "name": "Gateway - POST Register Student (Triggers Kafka)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Diya Patel\",\n  \"department\": \"CSE\",\n  \"email\": \"diya.patel@wipro.edu\",\n  \"marks\": 94.0\n}" },
+        "url": "http://localhost:8080/api/students"
+      }
+    },
+    { "name": "Gateway - GET Courses", "request": { "method": "GET", "url": "http://localhost:8080/api/courses" } },
+    { "name": "Gateway - GET Marks", "request": { "method": "GET", "url": "http://localhost:8080/api/marks" } },
+    { "name": "Gateway - Student Courses (Resilience4J)", "request": { "method": "GET", "url": "http://localhost:8080/api/students/1/courses" } },
+    { "name": "Swagger UI - Student Service", "request": { "method": "GET", "url": "http://localhost:8081/swagger-ui.html" } }
+  ]
+}

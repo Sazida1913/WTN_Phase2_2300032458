@@ -1,0 +1,30 @@
+=== GET http://localhost:3001 ===
+Hello from Basic Node.js HTTP Server (Wipro TalentNext Day-22)!
+
+=== GET http://localhost:3002 ===
+{
+  "count": 3,
+  "students": [
+    {
+      "studentID": 1,
+      "studentName": "Aarav Sharma",
+      "department": "CSE",
+      "email": "aarav@wipro.edu",
+      "marks": 88.5
+    },
+    {
+      "studentID": 2,
+      "studentName": "Priya Nair",
+      "department": "ECE",
+      "email": "priya@wipro.edu",
+      "marks": 91
+    },
+    {
+      "studentID": 3,
+      "studentName": "Rohan Verma",
+      "department": "IT",
+      "email": "rohan@wipro.edu",
+      "marks": 76.5
+    }
+  ]
+}

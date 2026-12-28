@@ -1,0 +1,12 @@
+{
+  "name": "day24-typescript-fundamentals",
+  "version": "1.0.0",
+  "description": "Wipro TalentNext Day-24 TypeScript Fundamentals Lab",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

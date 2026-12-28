@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Wipro Day-08 Microservices Split",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Student Service - GET All", "request": { "method": "GET", "url": "http://localhost:8081/api/students" } },
+    { "name": "Course Service - GET All", "request": { "method": "GET", "url": "http://localhost:8082/api/courses" } },
+    { "name": "Marks Service - GET All", "request": { "method": "GET", "url": "http://localhost:8083/api/marks" } },
+    { "name": "Marks Service - GET By Student", "request": { "method": "GET", "url": "http://localhost:8083/api/marks/student/1" } }
+  ]
+}

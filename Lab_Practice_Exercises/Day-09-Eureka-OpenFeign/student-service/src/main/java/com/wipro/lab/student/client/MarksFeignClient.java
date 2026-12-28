@@ -1,0 +1,13 @@
+package com.wipro.lab.student.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import java.util.List;
+import java.util.Map;
+
+@FeignClient(name = "marks-service")
+public interface MarksFeignClient {
+    @GetMapping("/api/marks/student/{studentId}")
+    List<Map<String, Object>> getMarksByStudent(@PathVariable("studentId") Long studentId);
+}

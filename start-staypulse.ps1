@@ -863,7 +863,7 @@ try {
   if ($IncludeCloud) {
     $services += @{
       Id              = "eureka-server"
-      Dir             = "eureka-server"
+      Dir             = "Backend\eureka-server"
       Port            = 8761
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8761/"
@@ -877,7 +877,7 @@ try {
     }
     $services += @{
       Id              = "api-gateway"
-      Dir             = "api-gateway"
+      Dir             = "Backend\api-gateway"
       Port            = 8080
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8080/api/test"
@@ -894,7 +894,7 @@ try {
   $services += @(
     @{
       Id              = "auth-service"
-      Dir             = "auth-service"
+      Dir             = "Backend\auth-service"
       Port            = 8081
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8081/api/test"
@@ -908,7 +908,7 @@ try {
     },
     @{
       Id              = "hotel-service"
-      Dir             = "hotel-service"
+      Dir             = "Backend\hotel-service"
       Port            = 8082
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8082/api/hotels/test"
@@ -922,7 +922,7 @@ try {
     },
     @{
       Id              = "room-service"
-      Dir             = "room-service"
+      Dir             = "Backend\room-service"
       Port            = 8083
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8083/api/rooms/test"
@@ -936,7 +936,7 @@ try {
     },
     @{
       Id              = "booking-service"
-      Dir             = "booking-service"
+      Dir             = "Backend\booking-service"
       Port            = 8084
       Command         = ".\mvnw.cmd spring-boot:run"
       HealthUrl       = "http://localhost:8084/api/bookings/test"
@@ -954,7 +954,7 @@ try {
     $services += @(
       @{
         Id              = "payment-service"
-        Dir             = "payment-service"
+        Dir             = "Backend\payment-service"
         Port            = 8085
         Command         = ".\mvnw.cmd spring-boot:run"
         HealthUrl       = "http://localhost:8085/api/payments/test"
@@ -968,7 +968,7 @@ try {
       },
       @{
         Id              = "review-service"
-        Dir             = "review-service"
+        Dir             = "Backend\review-service"
         Port            = 8086
         Command         = ".\mvnw.cmd spring-boot:run"
         HealthUrl       = "http://localhost:8086/api/reviews/test"
@@ -982,7 +982,7 @@ try {
       },
       @{
         Id              = "notification-service"
-        Dir             = "notification-service"
+        Dir             = "Backend\notification-service"
         Port            = 8087
         Command         = ".\mvnw.cmd spring-boot:run"
         HealthUrl       = "http://localhost:8087/api/notifications/test"
@@ -999,7 +999,7 @@ try {
 
   $frontendService = @{
     Id              = "staypulse-react"
-    Dir             = "StayPulse"
+    Dir             = "Frontend"
     Port            = 5173
     Command         = "npm.cmd run dev"
     HealthUrl       = "http://localhost:5173/"

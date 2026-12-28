@@ -8,16 +8,16 @@ Full-stack **React + Vite + Bootstrap** and **Java 21 / Spring Boot 4.1.4** micr
 
 | Module | Port | Database (MySQL 8) | Role |
 |---|---:|---|---|
-| `StayPulse/` | `5173` | — | React 19 + Vite + Bootstrap 5 frontend |
-| `auth-service/` | `8081` | `staypulse_auth` | Registration, BCrypt login, JWT issuance, profile, admin user role management |
-| `hotel-service/` | `8082` | `staypulse_hotel` | Hotel CRUD, manager ownership, admin approval, real search (`OpenStreetMap` + optional `SerpApi Google Hotels`) |
-| `room-service/` | `8083` | `staypulse_room` | Room CRUD, categories, pricing, capacity, availability by date |
-| `booking-service/` | `8084` | `staypulse_booking` | Server-side price calculation, overlap prevention, pessimistic/in-process locking, cancel/check-in/check-out |
-| `payment-service/` *(extended)* | `8085` | `staypulse_payment` | Razorpay Sandbox order/verify/refund, invoices, Kafka `PaymentCompleted` producer |
-| `review-service/` *(extended)* | `8086` | `staypulse_review` | Verified stay reviews (`CHECKED_OUT` only) & rating aggregation |
-| `notification-service/` *(extended)* | `8087` | `staypulse_notification` | Kafka consumer with idempotent `processed_events` deduplication + DLT retry handler |
-| `eureka-server/` *(cloud)* | `8761` | — | Netflix Eureka service discovery |
-| `api-gateway/` *(cloud)* | `8080` | — | Spring Cloud Gateway WebMVC router |
+| `	Frontend/` | `5173` | — | React 19 + Vite + Bootstrap 5 frontend |
+| `	Backend/auth-service/` | `8081` | `staypulse_auth` | Registration, BCrypt login, JWT issuance, profile, admin user role management |
+| `Backend/hotel-service/` | `8082` | `staypulse_hotel` | Hotel CRUD, manager ownership, admin approval, real search (`OpenStreetMap` + optional `SerpApi Google Hotels`) |
+| `Backend/room-service/` | `8083` | `staypulse_room` | Room CRUD, categories, pricing, capacity, availability by date |
+| `Backend/booking-service/` | `8084` | `staypulse_booking` | Server-side price calculation, overlap prevention, pessimistic/in-process locking, cancel/check-in/check-out |
+| `Backend/payment-service/` *(extended)* | `8085` | `staypulse_payment` | Razorpay Sandbox order/verify/refund, invoices, Kafka `PaymentCompleted` producer |
+| `Backend/review-service/` *(extended)* | `8086` | `staypulse_review` | Verified stay reviews (`CHECKED_OUT` only) & rating aggregation |
+| `Backend/notification-service/` *(extended)* | `8087` | `staypulse_notification` | Kafka consumer with idempotent `processed_events` deduplication + DLT retry handler |
+| `Backend/eureka-server/` *(cloud)* | `8761` | — | Netflix Eureka service discovery |
+| `Backend/api-gateway/` *(cloud)* | `8080` | — | Spring Cloud Gateway WebMVC router |
 
 ---
 
@@ -101,16 +101,23 @@ Each running microservice exposes Swagger/OpenAPI docs at `http://localhost:<por
 ---
 
 ## Running Tests
-```powershell
-# Backend (per service)
-cd auth-service; .\mvnw.cmd "-Dtest=JwtServiceTest,AuthServiceTest,AuthSecurityIntegrationTest" test
-cd ..\hotel-service; .\mvnw.cmd test
-cd ..\room-service; .\mvnw.cmd test
-cd ..\booking-service; .\mvnw.cmd test
+# Backend tests
+cd Backend\auth-service
+.\mvnw.cmd test
 
-# Frontend
-cd ..\StayPulse; npm.cmd run build; npm.cmd run lint
-```
+cd ..\hotel-service
+.\mvnw.cmd test
+
+cd ..\room-service
+.\mvnw.cmd test
+
+cd ..\booking-service
+.\mvnw.cmd test
+
+# Frontend tests
+cd ..\..\Frontend
+npm.cmd run build
+npm.cmd run lint
 
 ## Notes / Known Limitations
 - If `SERPAPI_KEY` is blank in `hotel-service/.env`, real hotel listings come from OpenStreetMap (no fabricated prices/ratings; cards provide direct Booking.com & Google Hotels links).

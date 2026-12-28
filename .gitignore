@@ -1,0 +1,119 @@
+# ============================================================
+# Environment Files & Secrets (Never commit real credentials)
+# ============================================================
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+!.env.template
+!**/.env.template
+
+# Local Spring Boot overrides & secret config files
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secret.properties
+application-secret.yml
+application-secret.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+secrets.properties
+secrets.yml
+secrets.yaml
+secrets.json
+passwords.txt
+passwords.json
+passwords.properties
+passwords.yml
+passwords.yaml
+api-keys.txt
+api-keys.json
+api-keys.properties
+api-keys.yml
+api-keys.yaml
+apikeys.json
+credentials.json
+service-account*.json
+
+# Keys, certificates & keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.csr
+*.secret
+*.kdbx
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================
+# Node.js / Frontend (Vite + React)
+# ============================================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+
+# ============================================================
+# Java / Maven Build Artifacts
+# ============================================================
+target/
+build/
+.mvn/wrapper/maven-wrapper.jar
+HELP.md
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ============================================================
+# Database Files & Backups
+# ============================================================
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.bak
+
+# ============================================================
+# IDEs & Operating System
+# ============================================================
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

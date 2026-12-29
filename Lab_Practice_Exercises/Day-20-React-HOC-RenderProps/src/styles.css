@@ -1,4 +1,4 @@
-﻿:root { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1e293b; background: #f8fafc; }
+:root { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1e293b; background: #f8fafc; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
